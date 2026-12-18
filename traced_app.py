@@ -1,13 +1,15 @@
 """LangChain + ChatOpenAI demo with 3 RTCFR-structured prompts.
 
-Tracing is controlled purely through environment variables (no tracing code
-in this file). See README.md for the required environment variables.
+Uses LangChain's ChatOpenAI against the free local Ollama OpenAI-compatible
+endpoint (no OpenAI API key required). Tracing is controlled purely through
+environment variables (no tracing code in this file). See README.md.
 """
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
-MODEL_NAME = "gpt-4o-mini"
+MODEL_NAME = "qwen2.5:0.5b"
+OLLAMA_BASE_URL = "http://localhost:11434/v1"
 
 PROMPTS = [
     {
@@ -57,7 +59,12 @@ PROMPTS = [
 
 
 def main() -> None:
-    llm = ChatOpenAI(model=MODEL_NAME, temperature=0.3)
+    llm = ChatOpenAI(
+        model=MODEL_NAME,
+        base_url=OLLAMA_BASE_URL,
+        api_key="ollama",
+        temperature=0.3,
+    )
 
     for index, item in enumerate(PROMPTS, start=1):
         messages = [
